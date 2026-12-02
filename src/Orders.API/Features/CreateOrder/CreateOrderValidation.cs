@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using Orders.API.Models;
+using Orders.API.Domain.Models;
 
 namespace Orders.API.Features.CreateOrder
 {

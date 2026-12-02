@@ -1,6 +1,6 @@
-﻿using Identity.API.Infrastructure;
+﻿using Identity.API.Domain.Models;
+using Identity.API.Infrastructure.Persistence;
 using Identity.API.Infrastructure.Services;
-using Identity.API.Models;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;

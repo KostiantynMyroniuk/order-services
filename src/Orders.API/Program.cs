@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Orders.API.Apis;
 using Orders.API.Extensions;
-using Orders.API.Infrastructure;
+using Orders.API.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 

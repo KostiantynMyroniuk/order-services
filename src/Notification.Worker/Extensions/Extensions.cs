@@ -1,9 +1,6 @@
 ﻿using MassTransit;
-using Notification.Worker.Services;
-using Notification.Worker.Services.Contracts;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Notification.Worker.Infrastructure.Email;
+using Notification.Worker.Infrastructure.Email.Smtp;
 
 namespace Notification.Worker.Extensions
 {
@@ -23,9 +20,11 @@ namespace Notification.Worker.Extensions
                 });
             });
 
-            builder.Services.AddScoped<IMessageSender, EmailSenderService>();
+            builder.Services.AddScoped<IMessageSender, SmtpEmailSender>();
 
-            builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("EmailConfigs"));
+            builder.Services.AddOptions<SmtpOptions>()
+                .BindConfiguration(SmtpOptions.Section)
+                .ValidateOnStart();
         }
     }
 }

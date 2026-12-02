@@ -1,3 +1,4 @@
+using Basket.API.Domain.Models;
 using Basket.API.Models;
 
 namespace Basket.UnitTests;

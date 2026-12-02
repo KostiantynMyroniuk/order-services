@@ -1,12 +1,12 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Orders.API.Domain.Models;
 using Orders.API.Features;
 using Orders.API.Features.CancelOrder;
 using Orders.API.Features.CreateOrder;
 using Orders.API.Features.GetMyOrders;
 using Orders.API.Features.GetOrder;
-using Orders.API.Models;
 using Shared.Models;
 using Shared.Services;
 

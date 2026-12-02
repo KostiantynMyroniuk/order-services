@@ -1,6 +1,6 @@
+using Basket.API.Domain.Models;
 using Basket.API.Features.GetBasket;
-using Basket.API.Infrastructure.Repositories;
-using Basket.API.Models;
+using Basket.API.Infrastructure.Cache;
 using Moq;
 
 namespace Basket.UnitTests;

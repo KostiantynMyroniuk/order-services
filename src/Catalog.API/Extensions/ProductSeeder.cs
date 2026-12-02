@@ -1,5 +1,5 @@
-﻿using Catalog.API.Infrastructure;
-using Catalog.API.Models;
+﻿using Catalog.API.Domain.Models;
+using Catalog.API.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 
@@ -14,7 +14,7 @@ namespace Catalog.API.Extensions
             var environment = scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
 
             var filePath = Path.Combine(environment.ContentRootPath, "Data", "catalog.json");
-            var json = File.ReadAllText(filePath);
+            var json = await File.ReadAllTextAsync(filePath);
 
             var products = JsonSerializer.Deserialize<List<Product>>(json, new JsonSerializerOptions
             {

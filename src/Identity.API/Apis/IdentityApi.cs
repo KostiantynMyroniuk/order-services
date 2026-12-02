@@ -1,6 +1,6 @@
-﻿using Identity.API.Infrastructure;
+﻿using Identity.API.Domain.Models;
+using Identity.API.Infrastructure.Persistence;
 using Identity.API.Infrastructure.Services;
-using Identity.API.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -13,7 +13,8 @@ namespace Identity.API.Apis
     {
         public static IEndpointRouteBuilder MapIdentityApi(this IEndpointRouteBuilder app)
         {
-            var authGroup = app.MapGroup("api/auth").WithTags("Auth");
+            var authGroup = app.MapGroup("api/auth")
+                .WithTags("Auth");
 
             authGroup.MapPost("login", Login);
             authGroup.MapPost("register", Register);

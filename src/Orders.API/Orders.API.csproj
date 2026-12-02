@@ -30,7 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Protobuf Include="..\Catalog.API\Protos\catalog.proto" Link="Protos\catalog.proto" GrpcServices="Client" />
+    <Protobuf Include="..\Catalog.API\Grpc\Protos\catalog.proto" Link="Protos\catalog.proto" GrpcServices="Client" />
   </ItemGroup>
 
   <ItemGroup>

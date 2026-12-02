@@ -1,8 +1,8 @@
 ﻿using Asp.Versioning;
+using Basket.API.Domain.Models;
 using Basket.API.Features.AddItem;
 using Basket.API.Features.DeleteItem;
 using Basket.API.Features.GetBasket;
-using Basket.API.Models;
 using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;

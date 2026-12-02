@@ -1,5 +1,5 @@
-﻿using Basket.API.Infrastructure.Repositories;
-using Basket.API.Models;
+﻿using Basket.API.Domain.Models;
+using Basket.API.Infrastructure.Cache;
 using MediatR;
 using Shared.Models;
 

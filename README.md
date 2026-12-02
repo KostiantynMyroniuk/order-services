@@ -24,3 +24,4 @@ Each service owns its own database (database-per-service).
 - **RabbitMQ** — async messaging / event bus (planned, for Notification.Worker)
 - **Docker / Docker Compose** — containerization
 - **xUnit + Moq** — unit testing
+

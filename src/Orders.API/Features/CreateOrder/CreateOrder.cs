@@ -3,9 +3,9 @@ using MassTransit;
 using MediatR;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using Orders.API.Infrastructure;
-using Orders.API.Infrastructure.Services;
-using Orders.API.Models;
+using Orders.API.Infrastructure.Grpc;
+using Orders.API.Infrastructure.Persistence;
+using Orders.API.Domain.Models;
 using Shared.Events;
 using Shared.Models;
 
@@ -68,10 +68,10 @@ namespace Orders.API.Features.CreateOrder
                 order.AddOrderItem(i.ProductId, order.Id, confirmedProduct.ProductName, confirmedProduct.Price, i.Quantity);
             }
 
+            context.Orders.Add(order);
+
             try
             {
-                context.Orders.Add(order);
-
                 await publishEndpoint.Publish(new OrderCreatedEvent(
                     order.Id,
                     order.UserId,

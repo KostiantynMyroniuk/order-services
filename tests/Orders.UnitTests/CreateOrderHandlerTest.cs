@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Orders.API.Features.CreateOrder;
-using Orders.API.Infrastructure;
-using Orders.API.Infrastructure.Services;
-using Orders.API.Models;
+using Orders.API.Infrastructure.Grpc;
+using Orders.API.Infrastructure.Persistence;
+using Orders.API.Domain.Models;
 using Shared.Events;
 
 namespace Orders.UnitTests

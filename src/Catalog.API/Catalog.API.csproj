@@ -21,12 +21,8 @@
   </ItemGroup>
 	
     <ItemGroup>
-	    <Protobuf Include="Protos\catalog.proto" GrpcServices="Server" />
+	    <Protobuf Include="Grpc\Protos\catalog.proto" GrpcServices="Server" />
     </ItemGroup>
-	
-  <ItemGroup>
-    <Folder Include="Apis\" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Shared\Shared.csproj" />

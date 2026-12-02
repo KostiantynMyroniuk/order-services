@@ -1,6 +1,6 @@
 using Identity.API.Apis;
 using Identity.API.Extensions;
-using Identity.API.Infrastructure;
+using Identity.API.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

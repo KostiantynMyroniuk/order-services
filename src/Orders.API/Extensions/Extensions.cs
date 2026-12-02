@@ -2,9 +2,9 @@
 using FluentValidation;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
-using Orders.API.Infrastructure;
-using Orders.API.Infrastructure.Exceptions;
-using Orders.API.Infrastructure.Services;
+using Orders.API.ExceptionHandlers;
+using Orders.API.Infrastructure.Grpc;
+using Orders.API.Infrastructure.Persistence;
 using Shared.Events;
 using Shared.Extensions;
 using Shared.Services;

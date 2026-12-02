@@ -1,4 +1,4 @@
-﻿using Catalog.API.Infrastructure;
+﻿using Catalog.API.Infrastructure.Persistence;
 using Catalog.API.Protos;
 using Grpc.Core;
 using Microsoft.EntityFrameworkCore;

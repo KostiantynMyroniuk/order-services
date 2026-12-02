@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Orders.API.Infrastructure;
+using Orders.API.Infrastructure.Persistence;
 using Shared.Models;
 
 namespace Orders.API.Features.GetOrder

@@ -1,16 +1,11 @@
 ﻿using Asp.Versioning;
 using Basket.API.Behaviors;
-using Basket.API.Infrastructure;
-using Basket.API.Infrastructure.ExceptionHandlers;
-using Basket.API.Infrastructure.Repositories;
-using Basket.API.Infrastructure.Services;
-using Basket.API.Models.Options;
+using Basket.API.ExceptionHandlers;
+using Basket.API.Infrastructure.Grpc;
 using Catalog.API.Protos;
 using FluentValidation;
-using Microsoft.EntityFrameworkCore;
 using Shared.Extensions;
 using Shared.Services;
-using StackExchange.Redis;
 
 namespace Basket.API.Extensions
 {
@@ -29,18 +24,6 @@ namespace Basket.API.Extensions
 
                 cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
             });
-
-            builder.Services.AddScoped<IBasketRepository, RedisBasketRepository>();
-            builder.Services.AddScoped<ICatalogClientService, CatalogGrpcClientService>();
-        }
-
-        public static void AddPersistenceConfigurations(this IHostApplicationBuilder builder)
-        {
-            builder.Services.Configure<RedisOptions>(builder.Configuration.GetSection("Basket"));
-
-            builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
-                ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("Cache")!) ??
-                    throw new InvalidOperationException("Connection string 'Cache' is not configured."));
         }
 
         public static void AddGrpcServices(this IHostApplicationBuilder builder)
@@ -50,6 +33,9 @@ namespace Basket.API.Extensions
                 options.Address = new Uri(builder.Configuration["GrpcSettings:CatalogApi"] ?? 
                     throw new InvalidOperationException("Address string 'CatalogApi' is not configured."));
             });
+
+
+            builder.Services.AddScoped<ICatalogClientService, CatalogGrpcClientService>();
         }
 
         public static void AddIdentityConfigurations(this IHostApplicationBuilder builder)

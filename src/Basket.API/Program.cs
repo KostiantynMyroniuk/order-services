@@ -1,5 +1,6 @@
 using Basket.API.Apis;
 using Basket.API.Extensions;
+using Basket.API.Infrastructure.Cache.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +8,7 @@ builder.AddIdentityConfigurations();
 
 builder.AddServices();
 
-builder.AddPersistenceConfigurations();
+builder.Services.AddRedis(builder.Configuration);
 
 builder.AddGrpcServices();
 
